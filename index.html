@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kratrar & Bärs — Våroffensiven 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --sand: #e8dfc8;
+    --sand-dark: #d4c9a8;
+    --ink: #1a1712;
+    --ink-mid: #3d3830;
+    --ink-light: #6b6358;
+    --olive: #4a5240;
+    --olive-light: #7a8a6e;
+    --rust: #8b3a2a;
+    --cream: #f4f0e4;
+    --paper: #ede8d8;
+  }
+
+  body {
+    background: var(--sand);
+    color: var(--ink);
+    font-family: 'DM Mono', monospace;
+    min-height: 100vh;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 28px, rgba(0,0,0,0.03) 28px, rgba(0,0,0,0.03) 29px);
+  }
+
+  .page {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 4rem;
+  }
+
+  /* HEADER */
+  .header {
+    text-align: center;
+    padding: 2.5rem 1rem 2rem;
+    border-bottom: 2px solid var(--ink);
+    margin-bottom: 2rem;
+    position: relative;
+  }
+  .header::before {
+    content: '⚔';
+    font-size: 28px;
+    display: block;
+    margin-bottom: 0.75rem;
+  }
+  .header h1 {
+    font-family: 'IM Fell English', serif;
+    font-size: clamp(22px, 5vw, 34px);
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--ink);
+    letter-spacing: 0.01em;
+  }
+  .header .subtitle {
+    font-size: 11px;
+    color: var(--ink-light);
+    margin-top: 0.5rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  /* COUNTDOWN */
+  .countdown {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 2rem;
+  }
+  .cd-unit {
+    background: var(--ink);
+    color: var(--sand);
+    border-radius: 4px;
+    padding: 1rem 0.5rem 0.75rem;
+    text-align: center;
+  }
+  .cd-num {
+    font-family: 'IM Fell English', serif;
+    font-size: clamp(28px, 6vw, 44px);
+    line-height: 1;
+    display: block;
+  }
+  .cd-lbl {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.6;
+    margin-top: 4px;
+    display: block;
+  }
+
+  /* DAY NAV */
+  .day-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+    gap: 8px;
+  }
+  .nav-btn {
+    background: none;
+    border: 1.5px solid var(--ink);
+    color: var(--ink);
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    padding: 6px 14px;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+    white-space: nowrap;
+  }
+  .nav-btn:hover:not(:disabled) { background: var(--ink); color: var(--sand); }
+  .nav-btn:disabled { opacity: 0.25; cursor: default; }
+  .day-indicator {
+    font-size: 11px;
+    color: var(--ink-light);
+    letter-spacing: 0.08em;
+    text-align: center;
+    flex: 1;
+  }
+
+  /* CARDS */
+  .card {
+    background: var(--cream);
+    border: 1.5px solid var(--ink-mid);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 1rem;
+  }
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--ink-mid);
+    background: var(--paper);
+  }
+  .badge {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 2px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .badge-h { background: var(--olive); color: #dde8d0; }
+  .badge-p { background: var(--rust); color: #f0d8d0; }
+  .card-title {
+    font-family: 'IM Fell English', serif;
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+  .card-body {
+    padding: 1rem;
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--ink-mid);
+  }
+
+  /* CHECKLIST */
+  .checklist { list-style: none; }
+  .checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 7px 0;
+    border-bottom: 1px dashed rgba(0,0,0,0.12);
+    font-size: 13px;
+    color: var(--ink-mid);
+    line-height: 1.6;
+  }
+  .checklist li:last-child { border-bottom: none; }
+  .checklist li input[type=checkbox] { margin-top: 4px; cursor: pointer; flex-shrink: 0; accent-color: var(--olive); }
+  .checklist li label { cursor: pointer; }
+  .checklist li.done label { text-decoration: line-through; opacity: 0.4; }
+  .checklist strong { color: var(--ink); font-weight: 500; }
+
+  /* FOOTER */
+  .footer {
+    text-align: center;
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--ink-mid);
+    font-size: 11px;
+    color: var(--ink-light);
+    letter-spacing: 0.08em;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="header">
+    <h1>Operation Normandie<br>Våroffensiven 2026</h1>
+    <p class="subtitle">Kratrar &amp; Bärs &mdash; 23–26 april</p>
+  </div>
+
+  <div class="countdown">
+    <div class="cd-unit"><span class="cd-num" id="cd-days">—</span><span class="cd-lbl">dagar</span></div>
+    <div class="cd-unit"><span class="cd-num" id="cd-hours">—</span><span class="cd-lbl">timmar</span></div>
+    <div class="cd-unit"><span class="cd-num" id="cd-mins">—</span><span class="cd-lbl">minuter</span></div>
+    <div class="cd-unit"><span class="cd-num" id="cd-secs">—</span><span class="cd-lbl">sekunder</span></div>
+  </div>
+
+  <div class="day-nav">
+    <button class="nav-btn" id="btn-prev" onclick="changeDay(-1)">← Föregående</button>
+    <span class="day-indicator" id="day-label"></span>
+    <button class="nav-btn" id="btn-next" onclick="changeDay(1)">Nästa →</button>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <span class="badge badge-h">Historia</span>
+      <span class="card-title" id="history-title"></span>
+    </div>
+    <div class="card-body" id="history-body"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <span class="badge badge-p">Praktiskt idag</span>
+      <span class="card-title" id="practical-title"></span>
+    </div>
+    <div class="card-body" id="practical-body"></div>
+  </div>
+
+  <div class="footer">Kratrar &amp; Bärs &mdash; Våroffensiven 2026</div>
+
+</div>
+
+<script>
+const DEPARTURE = new Date('2026-04-23T06:40:00+02:00').getTime();
+
+const days = [
+  {
+    date: '2026-04-10',
+    label: 'Dag 1 av 13',
+    historyTitle: 'Bakgrunden: Hitler tar makten',
+    history: 'Den 30 januari 1933 utnämndes Adolf Hitler till rikskansler i Tyskland. Nazisternas maktövertagande inledde en systematisk militär upprustning som stred mot Versaillesfördraget. Redan 1936 ockuperade Wehrmacht Rhenlandet, och invasionsteatern för det som senare skulle bli D-Dagen börjar formas.',
+    practicalTitle: 'Beställ det europeiska sjukförsäkringskortet',
+    practical: `<ul class="checklist">
+      <li id="ci-0-0"><input type="checkbox" onchange="toggleCheck(this,'ci-0-0')"><label>Logga in på <strong>Försäkringskassan</strong> (forsakringskassan.se) och beställ Europeiska sjukförsäkringskortet (EU-kortet). Gratis, ersätter rätten till sjukvård på samma villkor som franska medborgare.</label></li>
+      <li id="ci-0-1"><input type="checkbox" onchange="toggleCheck(this,'ci-0-1')"><label>Kortet kan beställas digitalt och brukar anlända inom en vecka — beställ nu så hinner det komma i tid.</label></li>
+      <li id="ci-0-2"><input type="checkbox" onchange="toggleCheck(this,'ci-0-2')"><label>Tips: ta ett foto av kortet och spara i telefonen som backup.</label></li>
+    </ul>`
+  },
+  {
+    date: '2026-04-11',
+    label: 'Dag 2 av 13',
+    historyTitle: 'Blixtkrig och Frankrikes fall (1940)',
+    history: 'Den 10 maj 1940 inledde Tyskland sin offensiv i väst. Frankrike föll på 46 dagar. Den 22 juni undertecknades vapenstillestånd i Compiègne — i samma vagn där Tyskland kapitulerat 1918. Norra Frankrike, inklusive Normandie, hamnar under direkt tysk ockupation.',
+    practicalTitle: 'Klädsel — lager på lager',
+    practical: `<ul class="checklist">
+      <li id="ci-1-0"><input type="checkbox" onchange="toggleCheck(this,'ci-1-0')"><label>Normandie i april: ca 14–15°C på dagen, kallare vid kusten och på kvällarna. Räkna med vind.</label></li>
+      <li id="ci-1-1"><input type="checkbox" onchange="toggleCheck(this,'ci-1-1')"><label>Ta med ett <strong>vindtätt ytterlager</strong>, gärna regntåligt. Omaha Beach i april är inte Rivieran.</label></li>
+      <li id="ci-1-2"><input type="checkbox" onchange="toggleCheck(this,'ci-1-2')"><label>Bra skor för grus och lera. Sneakers håller inte.</label></li>
+    </ul>`
+  },
+  {
+    date: '2026-04-12',
+    label: 'Dag 3 av 13',
+    historyTitle: 'Atlantvallen byggs',
+    history: 'Från 1942 beordrade Hitler uppförandet av Atlantvallen — ett 2 700 km långt befästningssystem. Längs Normandies kust myllrade det av bunkers, kanonplattformar och hinder i vattnet (s.k. Rommelsparris). Rommel, som utnämndes till befälhavare 1944, trodde att invasionen måste slås tillbaka på stranden inom de första 24 timmarna.',
+    practicalTitle: 'Bagage — en gemensam väska',
+    practical: `<ul class="checklist">
+      <li id="ci-2-0"><input type="checkbox" onchange="toggleCheck(this,'ci-2-0')"><label>Vi checkar in <strong>ett (1) gemensamt incheckat bagage</strong> hos Transavia. Bestäm vem som ansvarar.</label></li>
+      <li id="ci-2-1"><input type="checkbox" onchange="toggleCheck(this,'ci-2-1')"><label>Varje person tar med en <strong>ryggsäck max 40×30×20 cm</strong> som handbaggage under sätet — ingår utan extra avgift.</label></li>
+      <li id="ci-2-2"><input type="checkbox" onchange="toggleCheck(this,'ci-2-2')"><label>Vätskor i handbagaget: max 100 ml per förpackning i genomskinlig plastpåse.</label></li>
+    </ul>`
+  },
+  {
+    date: '2026-04-13',
+    label: 'Dag 4 av 13',
+    historyTitle: 'Operation Bodyguard — den stora blåsningen',
+    history: 'Allierade planerade inte bara D-Dagen — de planerade att dölja den. Operation Fortitude fick Hitler att tro att landstigningen skulle ske vid Pas-de-Calais. En fiktiv armé under Patton skapades med uppblåsbara stridsvagnar och falsk radiotrafik. Det är en av historiens mest framgångsrika vilseledningsoperationer.',
+    practicalTitle: 'Kontrollera ditt pass eller ID-kort',
+    practical: `<ul class="checklist">
+      <li id="ci-3-0"><input type="checkbox" onchange="toggleCheck(this,'ci-3-0')"><label>Frankrike kräver giltigt <strong>pass eller nationellt ID-kort</strong>. Kontrollera att det inte löper ut före 26 april 2026.</label></li>
+      <li id="ci-3-1"><input type="checkbox" onchange="toggleCheck(this,'ci-3-1')"><label>Påminn alla i gruppen att göra detsamma.</label></li>
+      <li id="ci-3-2"><input type="checkbox" onchange="toggleCheck(this,'ci-3-2')"><label>Ta ett foto av resehandlingen och spara säkert i molnet.</label></li>
+    </ul>`
+  },
+  {
+    date: '2026-04-14',
+    label: 'Dag 5 av 13',
+    historyTitle: 'De fem stränderna och kodnamnen',
+    history: 'Landstigningszonen delades i fem stränder: Utah och Omaha (amerikanska), Gold och Sword (brittiska), Juno (kanadensiska). Omaha var den blodigaste — mot den befästa höjden ovanför stranden led de amerikanska styrkorna förödande förluster. Upp mot 2 000 amerikaner stupade där på förmiddagen den 6 juni.',
+    practicalTitle: 'Valuta och betalning',
+    practical: `<ul class="checklist">
+      <li id="ci-4-0"><input type="checkbox" onchange="toggleCheck(this,'ci-4-0')"><label>Frankrike använder <strong>euro (€)</strong>. Kort fungerar nästan överallt — ta ändå med 50–100 € kontant för ciderbutiker och vingårdsbesöket.</label></li>
+      <li id="ci-4-1"><input type="checkbox" onchange="toggleCheck(this,'ci-4-1')"><label>Kontrollera din banks utlandsavgifter. Revolut eller Wise är bra alternativ för valutaväxling.</label></li>
+    </ul>`
+  },
+  {
+    date: '2026-04-15',
+    label: 'Dag 6 av 13',
+    historyTitle: 'Operation Overlord — planeringens under',
+    history: 'D-Dagen var den dittills mest komplexa militäroperationen i historien: 156 000 soldater, 11 000 flygplan, 6 900 fartyg. Överbefälhavare Eisenhower hade ett alternativt tal förberett ifall invasionen misslyckades. Tidpunkten styrdes av tidvattnet, månfasen och väder — och nästan sköts upp i sista sekunden.',
+    practicalTitle: 'Rese- och avbeställningsskydd',
+    practical: `<ul class="checklist">
+      <li id="ci-5-0"><input type="checkbox" onchange="toggleCheck(this,'ci-5-0')"><label>Kontrollera om din hemförsäkring inkluderar <strong>resetillbehör och avbeställningsskydd</strong>. Många gör det.</label></li>
+      <li id="ci-5-1"><input type="checkbox" onchange="toggleCheck(this,'ci-5-1')"><label>Om inte: överväg ett tilläggspaket via din bank — många erbjuder det i appen.</label></li>
+    </ul>`
+  },
+  {
+    date: '2026-04-16',
+    label: 'Dag 7 av 13',
+    historyTitle: 'De franska fallskärmsjägarna och motståndsrörelsen',
+    history: 'Natten före D-Dagen hoppade 882 franska SAS-soldater ned bakom fiendens linjer. Motståndsrörelsen (Résistance) saboterade järnvägar, skar kommunikationslinjer och rapporterade truppförflyttningar till London. Normandie var inte bara slagplats — det var hem för civila under ockupation.',
+    practicalTitle: 'En vecka kvar — se över packlistan',
+    practical: `<ul class="checklist">
+      <li id="ci-6-0"><input type="checkbox" onchange="toggleCheck(this,'ci-6-0')"><label>Skriv en konkret packlista. Kläder för 3 nätter + resedag räcker.</label></li>
+      <li id="ci-6-1"><input type="checkbox" onchange="toggleCheck(this,'ci-6-1')"><label>Kom ihåg powerbank och laddare. Reseadapter behövs inte — Frankrike har samma uttag som Sverige.</label></li>
+      <li id="ci-6-2"><input type="checkbox" onchange="toggleCheck(this,'ci-6-2')"><label>Lägg medicin och basessentialer i handbagaget, inte i det incheckade.</label></li>
+    </ul>`
+  },
+  {
+    date: '2026-04-17',
+    label: 'Dag 8 av 13',
+    historyTitle: 'Bayeux — stadens unika öde',
+    history: 'Bayeux, vår bas för helgen, är en av de få franska städerna som befriades utan att förstöras. Den 7 juni 1944 intog brittiska trupper staden nästan utan strid. De Gaulle höll här sitt första tal på befriades fransk mark. Bayeux rymmer också den berömda tapeten från 1000-talet som skildrar Vilhelm Erövrarens invasion av England 1066 — en annan D-Dag, med omvända roller.',
+    practicalTitle: 'Dubbelkolla bokningarna',
+    practical: `<ul class="checklist">
+      <li id="ci-7-0"><input type="checkbox" onchange="toggleCheck(this,'ci-7-0')"><label>Bekräfta att <strong>Overlordtour #2</strong>-bokningen är klar och att bekräftelse skickats till alla.</label></li>
+      <li id="ci-7-1"><input type="checkbox" onchange="toggleCheck(this,'ci-7-1')"><label>Kolla att flyg- och boendebekräftelse finns i telefonen offline — lita inte på wifi på Orly.</label></li>
+    </ul>`
+  },
+  {
+    date: '2026-04-18',
+    label: 'Dag 9 av 13',
+    historyTitle: 'Omaha Beach — det blodigaste strandhuvudet',
+    history: 'Vid Omaha mötte de amerikanska soldaterna ett kustförsvar som vida översteg vad underrättelserna visat. Tidiga vågor drunknade eller sköts ned innan de nådde land. Ändå tog man stranden — till det ohyggliga priset av hundratals liv under de första timmarna. Vi besöker just denna strand med Overlordtour.',
+    practicalTitle: 'Handbagagets gränser',
+    practical: `<ul class="checklist">
+      <li id="ci-8-0"><input type="checkbox" onchange="toggleCheck(this,'ci-8-0')"><label>Transavias gratisbagage: ryggsäck <strong>max 40×30×20 cm</strong>, under sätet. Kontrollera att din faktiskt ryms.</label></li>
+      <li id="ci-8-1"><input type="checkbox" onchange="toggleCheck(this,'ci-8-1')"><label>Kabinväska på hatthyllan kostar extra — undvik det.</label></li>
+    </ul>`
+  },
+  {
+    date: '2026-04-19',
+    label: 'Dag 10 av 13',
+    historyTitle: 'Utah Beach och de luftburna divisionerna',
+    history: 'Natten till D-Dagen hoppade 82:a och 101:a luftburna divisionerna ned innanför Utah Beach för att säkra vägkorsningar och hindra tyska förstärkningar. Av 13 000 fallskärmsjägare landade många mil från sina mål i mörker och kaos. Utah visade sig bli den minst blodiga av de fem stränderna.',
+    practicalTitle: '4 dagar kvar — börja packa',
+    practical: `<ul class="checklist">
+      <li id="ci-9-0"><input type="checkbox" onchange="toggleCheck(this,'ci-9-0')"><label>Plocka fram och testa ryggsäcken. Ryms allt?</label></li>
+      <li id="ci-9-1"><input type="checkbox" onchange="toggleCheck(this,'ci-9-1')"><label>Se till att ha eurokash hemma, eller planera att ta ut på Orly (sämre kurs, men nödlösning).</label></li>
+      <li id="ci-9-2"><input type="checkbox" onchange="toggleCheck(this,'ci-9-2')"><label>Ladda ned Overlordtour-bekräftelsen offline.</label></li>
+    </ul>`
+  },
+  {
+    date: '2026-04-20',
+    label: 'Dag 11 av 13',
+    historyTitle: 'Normandie-kampanjens slut och Paris befrielse',
+    history: 'D-Dagen var inledningen, inte slutet. Normandie-kampanjen pågick i 77 dagar. Den 25 augusti 1944 befriade franska och amerikanska trupper Paris. De Gaulle marscherade längs Champs-Élysées inför jublade folkmassor. Europa var inte befriat — det tog till maj 1945 — men vändpunkten var tagen vid de normandiska stränderna.',
+    practicalTitle: 'Samlingspunkt och tider',
+    practical: `<ul class="checklist">
+      <li id="ci-10-0"><input type="checkbox" onchange="toggleCheck(this,'ci-10-0')"><label>Samling <strong>Arlanda Terminal 2</strong>, torsdag 23 april. Räkna med att vara på plats 04:30–05:00.</label></li>
+      <li id="ci-10-1"><input type="checkbox" onchange="toggleCheck(this,'ci-10-1')"><label>Heldagsturens upphämtning: kl. 08:20 vid villan i Bayeux (fredag 24 april).</label></li>
+    </ul>`
+  },
+  {
+    date: '2026-04-21',
+    label: 'Dag 12 av 13',
+    historyTitle: 'Normandie idag — minnet lever',
+    history: 'Det finns 27 militära begravningsplatser i Normandie — amerikanska, tyska, brittiska, kanadensiska, polska. Den amerikanska begravningsplatsen vid Colleville-sur-Mer, ovanför Omaha Beach, rymmer 9 388 gravar. Att stå där är en av de starkaste upplevelserna man kan ha som historieintresserad resenär.',
+    practicalTitle: 'Imorgon reser vi — sista checklistan',
+    practical: `<ul class="checklist">
+      <li id="ci-11-0"><input type="checkbox" onchange="toggleCheck(this,'ci-11-0')"><label>Pass/ID-kort: packat och klart.</label></li>
+      <li id="ci-11-1"><input type="checkbox" onchange="toggleCheck(this,'ci-11-1')"><label>EU-sjukförsäkringskortet: i plånboken.</label></li>
+      <li id="ci-11-2"><input type="checkbox" onchange="toggleCheck(this,'ci-11-2')"><label>Telefon laddad, powerbank laddad.</label></li>
+      <li id="ci-11-3"><input type="checkbox" onchange="toggleCheck(this,'ci-11-3')"><label>Ryggsäck inom 40×30×20 cm — dubbelkollad.</label></li>
+      <li id="ci-11-4"><input type="checkbox" onchange="toggleCheck(this,'ci-11-4')"><label>Väckarklockan ställd på ca 04:00. Det är tidigt. Det är värt det.</label></li>
+    </ul>`
+  },
+  {
+    date: '2026-04-22',
+    label: 'Dag 13 av 13',
+    historyTitle: 'Imorgon bitti lyfter vi',
+    history: 'Den 6 juni 1944, kl. 06:30, satte de första soldaterna sin fot på Omaha Beach under intensiv eld. Imorgon, kl. 06:40, lyfter vi från Arlanda. Skillnaden är rätt avsevärd. Men att stå på samma sand och titta ut mot Engelska kanalen och försöka föreställa sig vad som hände där — det är just det vi flyger dit för.',
+    practicalTitle: 'Vi ses på Arlanda!',
+    practical: `<ul class="checklist">
+      <li id="ci-12-0"><input type="checkbox" onchange="toggleCheck(this,'ci-12-0')"><label>Sov tidigt ikväll.</label></li>
+      <li id="ci-12-1"><input type="checkbox" onchange="toggleCheck(this,'ci-12-1')"><label>Sätt väckarklockan på 04:00 (eller 03:45 om du är den nervösa typen).</label></li>
+      <li id="ci-12-2"><input type="checkbox" onchange="toggleCheck(this,'ci-12-2')"><label>Operation Normandie: Våroffensiven startar om några timmar.</label></li>
+    </ul>`
+  }
+];
+
+let currentDay = 0;
+
+function getDayIndex() {
+  const today = new Date().toISOString().slice(0,10);
+  const idx = days.findIndex(d => d.date === today);
+  return idx >= 0 ? idx : 0;
+}
+
+function renderDay(idx) {
+  const d = days[idx];
+  document.getElementById('day-label').textContent = d.label;
+  document.getElementById('history-title').textContent = d.historyTitle;
+  document.getElementById('history-body').textContent = d.history;
+  document.getElementById('practical-title').textContent = d.practicalTitle;
+  document.getElementById('practical-body').innerHTML = d.practical;
+  document.getElementById('btn-prev').disabled = idx === 0;
+  document.getElementById('btn-next').disabled = idx === days.length - 1;
+}
+
+function changeDay(delta) {
+  const next = currentDay + delta;
+  if (next >= 0 && next < days.length) { currentDay = next; renderDay(currentDay); }
+}
+
+function toggleCheck(cb, liId) {
+  const li = document.getElementById(liId);
+  if (li) li.classList.toggle('done', cb.checked);
+}
+
+function tick() {
+  const diff = DEPARTURE - Date.now();
+  if (diff <= 0) {
+    ['days','hours','mins','secs'].forEach(id => document.getElementById('cd-'+id).textContent = '0');
+    return;
+  }
+  document.getElementById('cd-days').textContent = Math.floor(diff / 86400000);
+  document.getElementById('cd-hours').textContent = Math.floor((diff % 86400000) / 3600000);
+  document.getElementById('cd-mins').textContent = Math.floor((diff % 3600000) / 60000);
+  document.getElementById('cd-secs').textContent = Math.floor((diff % 60000) / 1000);
+}
+
+currentDay = getDayIndex();
+renderDay(currentDay);
+tick();
+setInterval(tick, 1000);
+</script>
+</body>
+</html>
